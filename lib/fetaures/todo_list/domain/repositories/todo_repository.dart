@@ -1,6 +1,11 @@
 import '../entities/todo.dart';
 
 abstract class TodoRepository {
+  /// Gets all todos for a user as a stream
+  Stream<List<Todo>> getTodos({
+    required String userId,
+  });
+
   /// Creates a new todo
   Future<Todo> createTodo({
     required String title,
